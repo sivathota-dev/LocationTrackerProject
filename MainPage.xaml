@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+             x:Class="LocationTrackerProject.MainPage"
+             Title="MainView"
+             BackgroundColor="White">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid BackgroundColor="#5435D2" Padding="18,13" ColumnDefinitions="*,Auto">
+            <Label Text="MainView" FontSize="22" FontAttributes="Bold"
+                   TextColor="White" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="LOCATION HEAT MAP" FontSize="11"
+                   TextColor="White" VerticalOptions="Center" />
+        </Grid>
+
+        <maps:Map x:Name="LocationMap" Grid.Row="1" MapType="Street"
+                  IsShowingUser="True" />
+
+        <VerticalStackLayout Grid.Row="2" Padding="14,10,14,16" Spacing="9">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label x:Name="StatusLabel" Text="Ready to track (foreground only)"
+                       VerticalOptions="Center" FontSize="12" TextColor="#334155" />
+                <Label x:Name="CountLabel" Grid.Column="1" Text="0 points"
+                       VerticalOptions="Center" FontSize="12" TextColor="#334155" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button x:Name="StartButton" Text="Start tracking" Clicked="OnStartClicked"
+                        BackgroundColor="#5435D2" TextColor="White" FontSize="13" />
+                <Button Grid.Column="1" Text="Stop" Clicked="OnStopClicked"
+                        BackgroundColor="#64748B" TextColor="White" FontSize="13" />
+                <Button Grid.Column="2" Text="Refresh map" Clicked="OnRefreshClicked"
+                        BackgroundColor="#0E7490" TextColor="White" FontSize="13" />
+            </Grid>
+            <Label Text="Blue = fewer samples   •   Orange/Red = denser visits"
+                   FontSize="11" TextColor="#475569" HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
